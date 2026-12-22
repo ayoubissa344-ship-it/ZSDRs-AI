@@ -1,0 +1,8 @@
+{
+  "models": ["model-a", "model-b"],
+  "tasks": ["base", "count", "modpow", "ordering", "product", "reverse", "tracking", "weekday"],
+  "per_task": 25,
+  "seed": 1,
+  "workers": 4,
+  "temperature": 0.0
+}

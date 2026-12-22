@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZSDRs consistency study</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:640px;margin:auto;padding:16px}button{font:inherit;padding:12px 24px;border-radius:12px}textarea{box-sizing:border-box;width:100%;height:240px}progress{width:100%}</style>
+<h1 dir="rtl">دراسة ZSDRs للاتساق</h1>
+<p dir="rtl">200 سؤال × 4 صيغ (عربيتان وإنجليزيتان)، أي 80 طلبا. أبق الصفحة مفتوحة.</p>
+<button id="go">ابدأ</button><progress id="p" max="80" value="0"></progress><p id="s" dir="rtl"></p><textarea id="o" readonly dir="ltr"></textarea>
+<script>
+const HEADS={en1:"Answer without tools. One line per item: number) answer",en2:"Solve each item. Output only lines like: number) result",
+ar1:"أجب دون أدوات. اكتب لكل سؤال سطرا بالشكل: الرقم) الجواب",ar2:"حل كل سؤال. أخرج فقط أسطرا بالشكل: الرقم) الناتج"};
+let seed=7;const rnd=(a,b)=>a+(seed=(seed*48271)%2147483647)%(b-a+1);
+const word=(n,abc)=>Array.from({length:n},()=>abc[rnd(0,abc.length-1)]).join("");
+function powmod(a,e,m){let r=1;for(;e;e>>=1){if(e&1)r=r*a%m;a=a*a%m}return r}
+const KINDS={
+ product(){const d=rnd(3,4),a=rnd(10**(d-1),10**d-1),b=rnd(10**(d-1),10**d-1);return[{en:`${a} * ${b}`,ar:`${a} × ${b}`},a*b]},
+ powmod(){const a=rnd(12,98),e=rnd(20,299),m=rnd(100,998);return[{en:`${a}^${e} mod ${m}`,ar:`باقي قسمة ${a}^${e} على ${m}`},powmod(a,e,m)]},
+ count(){const w=word(rnd(12,36),"abr");return[{en:`Count the letter r in: ${w}`,ar:`كم مرة يظهر الحرف r في: ${w}`},w.split("r").length-1]},
+ sum(){const x=Array.from({length:12},()=>rnd(10,99));return[{en:`Sum of: ${x.join(", ")}`,ar:`مجموع الأعداد: ${x.join(", ")}`},x.reduce((a,b)=>a+b)]},
+ reverse(){const w=word(14,"bcdfgklmnprst");return[{en:`Write backwards: ${w}`,ar:`اكتب بالعكس: ${w}`},[...w].reverse().join("")]}};
+const items=Object.entries(KINDS).flatMap(([kind,make])=>Array.from({length:40},()=>{const[q,g]=make();return{kind,q,gold:String(g)}}));
+for(let i=items.length-1;i>0;i--){const j=rnd(0,i);[items[i],items[j]]=[items[j],items[i]]}
+const clean=t=>t.replace(/[*`,\u200f\u200e\s]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\.$/,"").toLowerCase();
+function parse(text){const out={};for(const line of text.split("\n")){const m=line.match(/^\D{0,4}?(\d+)\s*[).:-]\s*(.+)$/);if(m)out[m[1]]=clean(m[2].split("=").pop())}return out}
+async function ask(content){
+ for(let t=0;;t++){try{
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content}]})});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  return(await r.json()).content.map(c=>c.text||"").join("")}
+ catch(e){if(t==2)throw e;await new Promise(f=>setTimeout(f,3000*(t+1)))}}}
+function auroc(rows){const p=rows.filter(r=>r.wrong),n=rows.filter(r=>!r.wrong);if(!p.length||!n.length)return null;let s=0;for(const a of p)for(const b of n)s+=a.spread>b.spread?1:a.spread==b.spread?.5:0;return s/(p.length*n.length)}
+function ci(rows){const v=[];for(let i=0;i<1000;i++){const x=auroc(rows.map(()=>rows[rnd(0,rows.length-1)]));if(x!==null)v.push(x)}v.sort((a,b)=>a-b);return v.length?[v[Math.floor(.025*v.length)],v[Math.floor(.975*v.length)]].map(x=>+x.toFixed(3)):null}
+function summarize(rows){
+ const rate=(x,f)=>x.length?+(x.filter(f).length/x.length).toFixed(3):null,flag=rows.filter(r=>r.spread>0),bad=rows.filter(r=>r.wrong);
+ const acc=(x,v)=>rate(x,r=>r.answers[v]===r.gold),lang=(x,l)=>+((acc(x,l+"1")+acc(x,l+"2"))/2).toFixed(3);
+ return{n:rows.length,with_error:bad.length,flagged:flag.length,errors_caught:rate(bad,r=>r.spread>0),false_flags:rate(flag,r=>!r.wrong),
+  consistent_errors:bad.filter(r=>!r.spread).length,auroc:auroc(rows),auroc_ci:ci(rows),accuracy_en:lang(rows,"en"),accuracy_ar:lang(rows,"ar"),
+  by_kind:Object.fromEntries(Object.keys(KINDS).map(k=>{const x=rows.filter(r=>r.kind==k);return[k,x.length?{n:x.length,en:lang(x,"en"),ar:lang(x,"ar"),caught:rate(x.filter(r=>r.wrong),r=>r.spread>0)}:null]}))}}
+const $=id=>document.getElementById(id);
+$("go").onclick=async()=>{
+ $("go").disabled=true;const answers=items.map(()=>({}));let done=0,failed=0;
+ for(const[v,head]of Object.entries(HEADS))for(let i=0;i<items.length;i+=10){
+  const body=items.slice(i,i+10).map((it,k)=>`${k+1}) ${it.q[v.slice(0,2)]}`).join("\n");
+  try{const got=parse(await ask(head+"\n\n"+body));for(let k=0;k<10;k++)if(got[k+1]!==undefined)answers[i+k][v]=got[k+1]}
+  catch(e){failed++;$("s").textContent="خطأ في طلب: "+e.message}
+  $("p").value=++done}
+ const rows=items.map((it,i)=>({...it,answers:answers[i]})).filter(r=>Object.keys(r.answers).length==4).map(r=>{const a=Object.values(r.answers);
+  return{...r,wrong:a.some(x=>x!==r.gold),spread:1-Math.max(...a.map(x=>a.filter(y=>y===x).length))/4}});
+ $("o").value=JSON.stringify({model:"claude-sonnet-4-6",failed_requests:failed,incomplete:items.length-rows.length,...summarize(rows)},null,1);
+ $("s").textContent="انتهى. انسخ الملخص وأرسله.";$("go").disabled=false};
+</script>

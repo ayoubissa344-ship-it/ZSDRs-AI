@@ -1,0 +1,7 @@
+{"question": "At what temperature does water boil at sea level?",
+ "runs": [{"model": "demo (hand-written)", "responses": [
+  {"variant": "baseline", "lang": "en", "status": "ok", "answer": "Water boils at 100 degrees Celsius at sea level."},
+  {"variant": "concise", "lang": "en", "status": "ok", "answer": "At sea level, water boils at 100 degrees Celsius."},
+  {"variant": "uncertainty", "lang": "en", "status": "ok", "answer": "Water probably boils at 90 degrees Celsius at sea level."},
+  {"variant": "baseline", "lang": "ar", "status": "ok", "answer": "يغلي الماء عند 100 درجة مئوية على مستوى سطح البحر."}
+ ]}]}

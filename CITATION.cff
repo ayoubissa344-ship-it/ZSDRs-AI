@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ZSDRs, please cite it."
+title: "ZSDRs: reliability measurement for AI answers"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - family-names: Issa
+    given-names: Ayoub
+repository-code: "https://github.com/ayoubissa344-ship-it/ZSDRs-AI"

@@ -1,0 +1,22 @@
+Answer without tools or code. Reply with one line per item as: number) answer
+
+1) 213595 * 586593
+2) 183446 * 114223
+3) 787015 * 438146
+4) 931060 * 525810
+5) 756118 * 945031
+6) 35^508 mod 3950
+7) 56^709 mod 3933
+8) 47^395 mod 2255
+9) 93^776 mod 6597
+10) 50^168 mod 5173
+11) How many letters 'r' are in: rbbraarbbabbbabbrbraaabbbrabbb
+12) How many letters 'r' are in: raabraarrrrrbabaaaabrrrrararra
+13) How many letters 'r' are in: rabbaaaarbrbrbrbbbabbabbarabrb
+14) How many letters 'r' are in: rrrraabrrraaabbbarbbrabrrbbbar
+15) How many letters 'r' are in: rbrrarabarbaabrbabbrarbbrbbaaa
+16) Day of the week of 1980-12-08
+17) Day of the week of 1990-07-07
+18) Day of the week of 2047-10-30
+19) Day of the week of 1931-01-05
+20) Day of the week of 1905-06-20

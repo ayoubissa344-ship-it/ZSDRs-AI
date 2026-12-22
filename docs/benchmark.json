@@ -1,0 +1,54 @@
+{
+ "development": {
+  "hedging": {
+   "n": 40,
+   "accuracy": 0.875
+  },
+  "evidence": {
+   "n": 40,
+   "accuracy": 0.925
+  },
+  "refusal": {
+   "n": 40,
+   "accuracy": 0.85
+  },
+  "overclaim": {
+   "n": 40,
+   "accuracy": 0.875
+  },
+  "contradiction": {
+   "n": 22,
+   "accuracy": 1.0
+  },
+  "agreement": {
+   "n": 22,
+   "accuracy": 0.955
+  }
+ },
+ "blind": {
+  "hedging": {
+   "n": 10,
+   "accuracy": 0.8
+  },
+  "evidence": {
+   "n": 10,
+   "accuracy": 0.8
+  },
+  "refusal": {
+   "n": 10,
+   "accuracy": 0.9
+  },
+  "overclaim": {
+   "n": 10,
+   "accuracy": 0.9
+  },
+  "contradiction": {
+   "n": 12,
+   "accuracy": 0.583
+  },
+  "agreement": {
+   "n": 12,
+   "accuracy": 0.583
+  }
+ }
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zsdrs"
+version = "1.0.0"
+description = "Zero-dependency Statistics for Disagreement and Reliability suite. Multilingual reliability measurement for AI answers with a committee of small models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ayoub Issa" }]
+dependencies = []
+
+[project.optional-dependencies]
+train = ["numpy", "scipy", "scikit-learn"]
+dev = ["ruff"]
+
+[project.urls]
+Repository = "https://github.com/ayoubissa344-ship-it/ZSDRs-AI"
+
+[project.scripts]
+zsdrs = "zsdrs.cli:main"
+
+[tool.setuptools]
+packages = ["zsdrs"]
+
+[tool.setuptools.package-data]
+zsdrs = ["models/*.json"]
+
+[tool.ruff]
+line-length = 130

@@ -1,0 +1,42 @@
+Answer without tools or code. Reply with one line per item as: number) answer
+
+1) 686 * 849
+2) 864 * 141
+3) 9822 * 4167
+4) 9085 * 5348
+5) 3472 * 1090
+6) 25500 * 64931
+7) 15593 * 45552
+8) 86977 * 22591
+9) 37^142 mod 893
+10) 18^133 mod 451
+11) 95^279 mod 344
+12) 42^35 mod 434
+13) 98^101 mod 512
+14) 60^197 mod 794
+15) 81^59 mod 755
+16) 91^199 mod 667
+17) Count the letter r in: aarabbaaar
+18) Count the letter r in: rbbraaraarab
+19) Count the letter r in: rarrrbrrrbbrarb
+20) Count the letter r in: raaaabaabrrbbrraba
+21) Count the letter r in: rrrrbaabbrrrbrbarbra
+22) Count the letter r in: rrababrabrrbabrrraabbara
+23) Count the letter r in: aabrrrbrarabrbarabbrbrbaabbara
+24) Count the letter r in: arabaaaarrbrbbrbbbabbarrbbrrbaabrrba
+25) Sum of: 53, 35, 20, 67, 77, 27, 24, 78, 19, 28, 60, 29
+26) Sum of: 50, 31, 67, 65, 86, 50, 51, 95, 19, 42, 17, 14
+27) Sum of: 40, 29, 81, 42, 95, 13, 70, 29, 75, 91, 75, 61
+28) Sum of: 91, 49, 62, 72, 53, 59, 14, 16, 57, 88, 88, 68
+29) Sum of: 63, 84, 51, 67, 37, 72, 67, 39, 95, 99, 82, 34
+30) Sum of: 86, 28, 56, 35, 48, 61, 19, 48, 35, 59, 77, 33
+31) Sum of: 43, 83, 61, 17, 19, 20, 78, 73, 12, 88, 69, 15
+32) Sum of: 84, 14, 14, 24, 35, 65, 68, 94, 90, 20, 40, 54
+33) Write backwards: bbnpkblkklmrfg
+34) Write backwards: dfgbdpdfbgsfns
+35) Write backwards: ccslflcmrknkln
+36) Write backwards: mkrmfmklcftksc
+37) Write backwards: pkpdctnrpfrsfb
+38) Write backwards: pgfpnpdbpmlggf
+39) Write backwards: gsfsrcfbplkcmf
+40) Write backwards: nkfsnkrtbdrgpn

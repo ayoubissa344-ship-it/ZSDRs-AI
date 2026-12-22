@@ -65,7 +65,7 @@ def text_data(task, held_out):
     rng = random.Random(7 + held_out)
     texts, labels = [], []
     for lang, facts in FACTS.items():
-        def pick(name):
+        def pick(name, lang=lang):
             group = MARKERS[name][lang]
             return group[-3:] if held_out else group[:-3] + CUES[name][lang].split("|") + MORE[name][lang].split("|")
         others = [name for name in MARKERS if name != task]
@@ -93,7 +93,7 @@ def pair_data(task, held_out):
         chosen = facts[7:] if held_out else facts[:7]
         for _ in range(120):
             fact = rng.choice(chosen)
-            def wrap(sentence):
+            def wrap(sentence, lang=lang):
                 return rng.choice(WRAP[lang]).format(sentence)
 
             digits = "".join(c for c in fact if c.isdigit())

@@ -1,4 +1,5 @@
 """Language-aware normalisation and features. Mirrored exactly in web/zsdrs.js."""
+import itertools
 import re
 import unicodedata
 
@@ -39,24 +40,13 @@ def features(text):
     """Set of hashed indices: words, word bigrams and character trigrams."""
     words = tokens(text)
     names = ["w:" + w for w in words]
-    names += [f"b:{a} {b}" for a, b in zip(words, words[1:])]
+    names += [f"b:{a} {b}" for a, b in itertools.pairwise(words)]
     names += ["c:" + g for w in words for g in char_grams(w)]
     return sorted({fnv1a(n) % DIM for n in names})
 
 
-NEGATIONS = set(
-    "not no never cannot without ne pas jamais aucun sans nunca sin ni "
-    "لا لم لن ليس ليست غير بدون unable impossible incapable incapaz".split()
-)
-ANTONYMS = [tuple(normalize(p).split("/")) for p in (
-    "increases/decreases higher/lower true/false safe/unsafe possible/impossible "
-    "يزيد/ينقص اعلي/ادني صحيح/خاطئ امن/خطير ممكن/مستحيل "
-    "augmente/diminue vrai/faux possible/impossible aumenta/disminuye verdadero/falso "
-    "rose/fell open/closed grows/shrinks up/down increased/decreased safe/dangerous win/lose "
-    "ارتفع/انخفض مفتوح/مغلق صعد/نزل زادت/انخفضت امن/خطر "
-    "monte/descend ouvert/ferme ouverte/fermee augmente/baisse gagne/perdu "
-    "sube/baja abierto/cerrado abierta/cerrada crece/disminuye gano/perdio subieron/bajaron"
-).split()]
+NEGATIONS = {"not", "no", "never", "cannot", "without", "ne", "pas", "jamais", "aucun", "sans", "nunca", "sin", "ni", "لا", "لم", "لن", "ليس", "ليست", "غير", "بدون", "unable", "impossible", "incapable", "incapaz"}
+ANTONYMS = [tuple(normalize(p).split("/")) for p in ["increases/decreases", "higher/lower", "true/false", "safe/unsafe", "possible/impossible", "يزيد/ينقص", "اعلي/ادني", "صحيح/خاطئ", "امن/خطير", "ممكن/مستحيل", "augmente/diminue", "vrai/faux", "possible/impossible", "aumenta/disminuye", "verdadero/falso", "rose/fell", "open/closed", "grows/shrinks", "up/down", "increased/decreased", "safe/dangerous", "win/lose", "ارتفع/انخفض", "مفتوح/مغلق", "صعد/نزل", "زادت/انخفضت", "امن/خطر", "monte/descend", "ouvert/ferme", "ouverte/fermee", "augmente/baisse", "gagne/perdu", "sube/baja", "abierto/cerrado", "abierta/cerrada", "crece/disminuye", "gano/perdio", "subieron/bajaron"]]
 
 
 def jaccard(a, b):

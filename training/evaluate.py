@@ -1,8 +1,8 @@
 """Score the committee on the fixed benchmark. Usage: python -m training.evaluate"""
 import json
 
-from zsdrs.ensemble import PAIR_TASKS, TEXT_TASKS, score_pair, score_text
 from training import benchmark, blind
+from zsdrs.ensemble import PAIR_TASKS, TEXT_TASKS, score_pair, score_text
 
 
 def run(data):

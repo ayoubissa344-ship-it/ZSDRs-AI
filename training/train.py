@@ -11,9 +11,9 @@ from sklearn.naive_bayes import BernoulliNB
 from sklearn.neural_network import MLPClassifier
 from sklearn.svm import LinearSVC
 
+from training.data import CHALLENGE, pair_data, text_data
 from zsdrs import ensemble
 from zsdrs.text import DIM, features, pair_features
-from training.data import CHALLENGE, pair_data, text_data
 
 ROOT = Path(__file__).resolve().parents[1]
 

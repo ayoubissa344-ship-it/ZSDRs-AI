@@ -2,8 +2,8 @@
 import subprocess
 from pathlib import Path
 
-from zsdrs.ensemble import score_text
 from training import benchmark, blind
+from zsdrs.ensemble import score_text
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,8 +12,8 @@ def main():
     exe = ROOT / "cpp" / "paired"
     subprocess.run(["g++", "-std=c++17", "-O2", str(ROOT / "cpp" / "paired.cpp"), "-o", str(exe)], check=True)
     report = ["# Committee vs. single members",
-              "Text tasks pooled. `dev` informed model changes; `blind` did not. Both were written by the "
-              "project author and are small. p-values are not corrected for multiple comparisons."]
+              ("Text tasks pooled. `dev` informed model changes; `blind` did not. Both were written by the "
+              "project author and are small. p-values are not corrected for multiple comparisons.")]
     for label, data in (("blind", blind), ("dev", benchmark)):
         rows = []
         for task, y, sentence in data.TEXT:

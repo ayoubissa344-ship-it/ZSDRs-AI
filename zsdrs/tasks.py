@@ -1,4 +1,5 @@
 """Question generators with computed answers, in English and Arabic. Add a task with @task."""
+import itertools
 import random
 
 TASKS = {}
@@ -37,7 +38,7 @@ def reverse(r):
 def ordering(r):
     """Transitive reasoning: facts are shuffled, one person is asked for by rank."""
     people = r.sample("ABCDEFGHKM", 6)  # tallest first
-    facts = list(zip(people, people[1:]))
+    facts = list(itertools.pairwise(people))
     r.shuffle(facts)
     rank = r.randint(2, 5)
     en = " ".join(f"{a} is taller than {b}." for a, b in facts) + f" Who is number {rank} from the tallest?"

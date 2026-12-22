@@ -4,8 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__
-from . import bench, experiment
+from . import __version__, bench, experiment
 from .analysis import analyze
 from .config import Config
 from .consensus import evaluate
